@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Destinations</title>
+   
+</head>
+<body>
+    <h1>Travel Destinations</h1>
+    
+    <div class="destination">
+        <img src="https://images.pexels.com/photos/1114892/pexels-photo-1114892.jpeg" alt="Berlin" class="thumbnail" onclick="toggleDescription('berlin-description'); openLightbox('berlin_large.jpg', 'Berlin')">
+        <div id="berlin-description" class="description">
+            <p>Berlin is the capital city of Germany, known for its food, fashion, and culture.</p>
+        </div>
+    </div>
+
+    <div class="destination">
+        <img src="https://images.pexels.com/photos/3757136/pexels-photo-3757136.jpeg" alt="Madrid" class="thumbnail" onclick="toggleDescription('madrid-description'); openLightbox('madrid_large.jpg', 'Madrid')">
+        <div id="madrid-description" class="description">
+            <p>Madrid is the bustling capital of Spain, famous for its vintage art and traditional dances.</p>
+        </div>
+    </div>
+
+    <div class="destination">
+        <img src="https://images.pexels.com/photos/3889695/pexels-photo-3889695.jpeg" alt="Cape Town" class="thumbnail" onclick="toggleDescription('cape-town-description'); openLightbox('cape_town_large.jpg', 'Cape Town')">
+        <div id="cape-town-description" class="description">
+            <p>Cape Town is known for its harbor, natural setting, and landmarks like Table Mountain.</p>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">×</span>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" style="color: white;"></p>
+    </div>
+
+    <script>
+        function toggleDescription(descriptionId) {
+            const description = document.getElementById(descriptionId);
+            description.style.display = description.style.display === 'block' ? 'none' : 'block';
+        }
+
+        function openLightbox(imageSrc, caption) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            lightboxImg.src = imageSrc;
+            lightboxCaption.textContent = caption;
+            lightbox.style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
+
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .destination {
+            background-color: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            padding: 10px;
+            text-align: center;
+        }
+        .thumbnail {
+            width: 150px;
+            height: auto;
+            cursor: pointer;
+            margin: 10px;
+            border-radius: 5px;
+            transition: transform 0.2s;
+        }
+        .thumbnail:hover {
+            transform: scale(1.05);
+        }
+        .description {
+            display: none;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .lightbox {
+            display: none;
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+    </style>
